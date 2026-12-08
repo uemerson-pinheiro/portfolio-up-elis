@@ -1,0 +1,176 @@
+# e-LIS — Sistema de Informação Laboratorial
+# Textos do site e do PDF. As imagens vêm de assets/img/telas/elis/ (ambiente de demonstração, dados fictícios).
+# "recorte": [esquerda, topo, direita, base] em pixels da imagem original (opcional).
+# Não citar a assinatura digital do laudo (pendente) nem a tela de remessas (ainda não existe).
+
+id: elis
+pasta_telas: elis
+nome: "e-LIS — Sistema de Informação Laboratorial"
+nome_curto: "e-LIS"
+categoria: "Sistema"
+resumo: >-
+  Do pedido de exame na unidade de saúde ao laudo pronto: requisição com o paciente buscado no
+  e-SUS, etiqueta com código de barras para cada amostra, digitação e liberação dos resultados
+  por profissional habilitado e laudo em PDF guardado com todas as versões, seguindo a
+  RDC Anvisa nº 978/2025.
+capa: 05_laboratorio
+
+problema:
+  titulo: "O desafio"
+  texto: >-
+    O laboratório municipal recebe pedidos de várias unidades de saúde todos os dias. Quando o
+    caminho do exame depende de papel, planilhas e programas isolados em cada computador:
+  itens:
+    - "o paciente é cadastrado de novo a cada pedido, com risco de erro em nome, CPF e CNS;"
+    - "tubos identificados à mão se perdem ou são trocados entre a coleta e a bancada;"
+    - "não fica registrado quem recebeu, recusou ou aceitou uma amostra com restrição, nem por quê;"
+    - "um resultado corrigido some sem deixar rastro do que foi entregue antes;"
+    - "a unidade não sabe quando o laudo fica pronto e o paciente volta várias vezes;"
+    - "a vigilância sanitária cobra os requisitos da RDC nº 978/2025 e o sistema não ajuda a cumpri-los."
+
+solucao:
+  titulo: "A solução"
+  texto: >-
+    Um sistema web único para as unidades de saúde e o laboratório, usado no navegador, que
+    acompanha o exame do pedido ao laudo e registra cada etapa com data, hora e responsável.
+
+passos:
+  - titulo: "Pedir os exames sem redigitar o cadastro"
+    texto: >-
+      Na unidade, basta digitar o CPF. O e-LIS busca o cidadão no banco do e-SUS APS PEC e
+      preenche nome, data de nascimento, CNS, telefone e sexo biológico. Em seguida, o
+      profissional escolhe os exames, informa a unidade, o solicitante, as informações clínicas,
+      a urgência e a coleta. A data prevista do laudo é calculada pelo prazo de cada exame.
+    telas:
+      - arquivo: 02_requisicao_esus
+        legenda: "Nova requisição com o cidadão trazido do e-SUS e os exames escolhidos."
+
+  - titulo: "Entregar o comprovante e identificar as amostras"
+    texto: >-
+      Ao gerar a ordem de serviço, o sistema imprime uma etiqueta com código de barras para cada
+      amostra, agrupando os exames pelo tubo, e o comprovante do paciente com os exames
+      solicitados, a data prevista do laudo e o contato do serviço.
+    telas:
+      - arquivo: 04_comprovante
+        legenda: "Comprovante de atendimento entregue ao paciente."
+        recorte: [0, 0, 1166, 1180]
+
+  - titulo: "Receber as amostras no laboratório"
+    texto: >-
+      O laboratório lê o código de barras ou digita o número da OS e confere cada amostra:
+      recebe, aceita com restrição ou rejeita, sempre com o motivo. A rejeição fica registrada
+      e a nova coleta é solicitada à unidade. Pedidos urgentes aparecem destacados.
+    telas:
+      - arquivo: 06_amostra_rejeitada
+        legenda: "Amostra rejeitada por hemólise, com o motivo registrado."
+        recorte: [0, 0, 2880, 1840]
+      - arquivo: 07_amostra_com_restricao
+        legenda: "Pedido urgente com amostra aceita com restrição."
+        recorte: [0, 0, 2880, 1740]
+
+  - titulo: "Digitar e liberar os resultados"
+    texto: >-
+      O técnico digita os resultados ao lado da unidade e do valor de referência de cada
+      parâmetro, inclusive em exames compostos como o hemograma. A liberação é feita só por
+      profissional habilitado, com registro no conselho, e o resultado liberado não pode mais
+      ser alterado.
+    telas:
+      - arquivo: 05_laboratorio
+        legenda: "Fila do laboratório com a situação de cada OS."
+      - arquivo: 08_digitar_hemograma
+        legenda: "Digitação do hemograma com unidades e valores de referência."
+        recorte: [0, 0, 1920, 2520]
+
+  - titulo: "Emitir o laudo completo"
+    texto: >-
+      O laudo em PDF traz o laboratório executor com CNES, a identificação do paciente, os dados
+      do atendimento, material, método, data da coleta, resultados com valores de referência e
+      quem liberou cada exame, com o registro no conselho. Cada laudo emitido fica guardado
+      e é reimpresso exatamente igual.
+    telas:
+      - arquivo: 10_laudo
+        legenda: "Laudo em PDF com os dados exigidos pela RDC nº 978/2025."
+        recorte: [0, 0, 1654, 2250]
+
+  - titulo: "Corrigir um resultado sem apagar o original"
+    texto: >-
+      Se um resultado liberado precisa de correção, o e-LIS gera um novo laudo, marcado como
+      retificado, com o motivo e a versão que ele substitui. As versões anteriores continuam
+      disponíveis, e o laboratório é avisado até registrar o contato com o paciente.
+    telas:
+      - arquivo: 09_resultado_retificacao
+        legenda: "Retificação com o aviso de contato pendente e as versões do laudo."
+      - arquivo: 11_laudo_retificado
+        legenda: "Laudo retificado, com o motivo e a versão substituída."
+
+  - titulo: "Consultar e imprimir de qualquer unidade"
+    texto: >-
+      A unidade de saúde busca os pedidos por paciente, CPF, CNS, número da OS, período e
+      situação, e imprime o laudo liberado, o comprovante ou as etiquetas sem precisar ligar
+      para o laboratório.
+    telas:
+      - arquivo: 03_impressao_exames
+        legenda: "Busca de pedidos e impressão de laudos pela unidade."
+
+  - titulo: "Atender à RDC Anvisa nº 978/2025"
+    texto: >-
+      O e-LIS foi adequado aos requisitos de sistema de informação da RDC nº 978/2025 para
+      laboratórios clínicos. Hoje ele já atende a:
+    itens:
+      - "registro de toda inclusão e alteração, com data, hora, usuário e local, em histórico que não pode ser alterado;"
+      - "preservação do dado original: nada é apagado, e cancelamentos exigem motivo;"
+      - "laudo emitido guardado, com reimpressão idêntica;"
+      - "retificação em novo laudo, com aviso de retificação e registro da comunicação ao paciente;"
+      - "cadastro do paciente com nome social, sexo biológico, data de nascimento e responsável;"
+      - "atendimento com urgência, informações clínicas, data prevista e comprovante ao paciente;"
+      - "registro da coleta, aceite com restrição e rejeição de amostras;"
+      - "laboratório executor identificado e responsável técnico com registro no conselho;"
+      - "liberação de resultados só por profissional habilitado;"
+      - "laudo com os itens de identificação, resultado e responsabilidade exigidos pela norma."
+
+gestao:
+  titulo: "Cadastros e acesso"
+  texto: >-
+    A administração configura os estabelecimentos, os exames, os usuários e o que cada perfil
+    pode fazer.
+  telas:
+    - arquivo: 12_unidades
+      legenda: "Estabelecimentos solicitantes e executores, com CNES e responsável técnico."
+      recorte: [0, 0, 2880, 960]
+    - arquivo: 15_exames
+      legenda: "Exames com código SIGTAP, recipiente e parâmetros."
+      recorte: [0, 0, 2880, 1500]
+    - arquivo: 13_usuarios
+      legenda: "Usuários com perfil, unidade e registro no conselho."
+      recorte: [0, 0, 2880, 1040]
+    - arquivo: 14_perfis
+      legenda: "Permissões de cada perfil de acesso, editáveis pela administração."
+      recorte: [0, 1760, 2880, 3760]
+
+diferenciais:
+  titulo: "Diferenciais"
+  itens:
+    - titulo: "Integrado ao e-SUS APS"
+      texto: "Busca o cidadão no banco do e-SUS PEC com um usuário somente leitura, e o profissional pode abrir o e-LIS de dentro do PEC, pelo recurso Sistemas externos."
+    - titulo: "Adequado à RDC nº 978/2025"
+      texto: "Histórico de alterações, laudo guardado, retificação rastreável, amostras e responsável técnico, como pede a norma da Anvisa para laboratórios clínicos."
+    - titulo: "Nada se perde"
+      texto: "Resultados liberados não são apagados nem sobrescritos. Cada correção gera uma nova versão do laudo, e as anteriores continuam guardadas."
+    - titulo: "Amostra rastreada"
+      texto: "Etiqueta com código de barras para cada amostra, com registro de coleta, recebimento, restrição ou rejeição."
+    - titulo: "Em conformidade com a LGPD"
+      texto: "Atende aos requisitos da Lei nº 13.709/2018: os dados ficam no servidor da prefeitura, que é a controladora; o acesso ao e-SUS é somente leitura; perfis por função limitam cada usuário ao mínimo necessário; e as inclusões e alterações registram data, usuário e local."
+    - titulo: "Cada um faz a sua parte"
+      texto: "Perfis separados para unidades, recepção, técnicos, profissionais habilitados e administração, com permissões ajustáveis."
+
+implantacao:
+  titulo: "Como funciona a implantação"
+  passos:
+    - titulo: "Conversa e demonstração"
+      texto: "Entendemos o fluxo de pedidos, coleta e laudos do município e mostramos o sistema funcionando."
+    - titulo: "Instalação no servidor da prefeitura"
+      texto: "Sistema e banco PostgreSQL no servidor da secretaria; unidades e laboratório acessam pelo navegador."
+    - titulo: "Conexão com o e-SUS"
+      texto: "Configuramos o acesso somente leitura ao banco do e-SUS APS PEC e a entrada pelo recurso Sistemas externos."
+    - titulo: "Cadastros e treinamento"
+      texto: "Cadastro de exames, estabelecimentos, responsável técnico e usuários, e orientação das equipes das unidades e do laboratório."
